@@ -1,10 +1,19 @@
-BUS=2
+#!/usr/bin/env bash
+# ~/.config/waybar/scripts/brightness.sh
+# Usage: brightness.sh get | up | down
+
+BUSES=(2 3)          # first bus is the one the bar reads from; set both from `ddcutil detect`
 STEP=5
 CACHE=/tmp/brightness.cache
 LOCK=/tmp/brightness.lock
-DDC=(ddcutil --bus "$BUS" --noverify --skip-ddc-checks --sleep-multiplier .1)
+
+ddc() {
+    local bus=$1; shift
+    ddcutil --bus "$bus" --noverify --skip-ddc-checks --sleep-multiplier .1 "$@"
+}
+
 read_from_monitor() {
-    "${DDC[@]}" --brief getvcp 10 2>/tmp/brightness.err \
+    ddc "${BUSES[0]}" --brief getvcp 10 2>/tmp/brightness.err \
         | awk '{ printf "%d", $4 * 100 / $5 }'
 }
 
@@ -24,10 +33,13 @@ apply() {
         flock -n 9 || exit 0
         while :; do
             target=$(<"$CACHE")
-            sleep 0.3                                  # wait for scrolling to settle
+            sleep 0.3
             [ "$target" != "$(<"$CACHE")" ] && continue
-            nice -n 19 "${DDC[@]}" setvcp 10 "$target" >/dev/null 2>&1
-            [ "$target" = "$(<"$CACHE")" ] && break    # changed mid-write? go again
+                        for bus in "${BUSES[@]}"; do
+                ddc "$bus" setvcp 10 "$target" >/dev/null 2>&1 &
+            done
+            wait
+            [ "$target" = "$(<"$CACHE")" ] && break
         done
     ) 9>"$LOCK" >/dev/null 2>&1 &
 }
@@ -39,7 +51,7 @@ case "$1" in
         [ "$v" -gt 100 ] && v=100
         [ "$v" -lt 0 ]   && v=0
         echo "$v" > "$CACHE"
-        pkill -RTMIN+8 waybar      # instant bar update, reads the cache
+        pkill -RTMIN+8 waybar
         apply
         ;;
     get|*)

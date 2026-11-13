@@ -24,7 +24,7 @@
     "clock": {
         "interval": 30,
         "format": "{:%H:%M  \u00b7  %a %d %b}",
-        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "tooltip-format": "<span size='x-large'><tt>{calendar}</tt></span>",
         "calendar": {
             "mode": "month",
             "format": {
@@ -62,9 +62,10 @@
         "tooltip": false
     },
 
-    "cpu": {
-        "interval": 2,
-        "format": "\uf2db  {usage}%"
+    "custom/cpu": {
+        "exec": "~/.config/waybar/scripts/cpu.sh",
+        "return-type": "json",
+        "format": "\uf2db  {}"
     },
 
     "group/stats": {
@@ -74,7 +75,7 @@
         "click-to-reveal": true,
         "transition-left-to-right": true
     },
-    "modules": ["cpu", "temperature#cpu", "custom/gpu", "memory", "custom/network"]
+    "modules": ["custom/cpu", "temperature#cpu", "custom/gpu", "memory", "custom/network"]
 },
 
     "temperature#cpu": {

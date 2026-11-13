@@ -28,7 +28,7 @@ window#waybar {
 }
 
 /* modules inside the drawer: no own background */
-#cpu,
+#custom-cpu,
 #temperature,
 #custom-gpu,
 #memory,
@@ -38,9 +38,9 @@ window#waybar {
     margin: 0;
 }
 
-/* glue the CPU temperature to the CPU usage */
-#cpu          { padding-right: 6px; }
-#temperature  { padding-left: 6px; }
+/* glue the custom-cpu temperature to the custom-cpu usage */
+#custom-cpu   { padding-right: 8px; }
+#temperature  { padding-left: 8px; }
 
 #temperature.critical { color: #f38ba8; }
 
@@ -91,7 +91,7 @@ window#waybar {
 /* Right-side accents */
 #pulseaudio          { color: #cdd6f4; }
 #custom-brightness   { color: #cdd6f4; }
-#cpu                 { color: #cdd6f4; }
+#custom-cpu                 { color: #cdd6f4; }
 #memory              { color: #cdd6f4; }
 
 #pulseaudio.muted    { color: #6c7086; }
@@ -104,6 +104,7 @@ tooltip {
     background: rgba(30, 30, 46, 0.92);
     border: 1px solid #cba6f7;
     border-radius: 10px;
+    padding: 6px 10px;
 }
 
 tooltip label {
