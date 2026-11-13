@@ -18,8 +18,7 @@ window#waybar {
 #clock,
 #pulseaudio,
 #custom-brightness,
-#cpu,
-#memory,
+#stats,
 #tray {
     background: rgba(30, 30, 46, 0.65);
     color: #cdd6f4;
@@ -27,6 +26,19 @@ window#waybar {
     margin: 2px 0;
     border-radius: 12px;
 }
+
+/* modules inside the drawer: no own background */
+#cpu,
+#temperature,
+#custom-gpu,
+#memory,
+#network {
+    background: transparent;
+    padding: 0 8px;
+    margin: 0;
+}
+
+#temperature.critical { color: #f38ba8; }
 
 /* Workspaces */
 #workspaces {

@@ -14,7 +14,7 @@
 
     "modules-left":   ["hyprland/workspaces"],
     "modules-center": ["clock"],
-    "modules-right":  ["pulseaudio", "custom/brightness", "cpu", "memory", "tray"],
+    "modules-right": ["pulseaudio", "custom/brightness", "group/stats", "tray"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -67,9 +67,41 @@
         "format": "\uf2db  {usage}%"
     },
 
+    "group/stats": {
+    "orientation": "inherit",
+    "drawer": {
+        "transition-duration": 300,
+        "click-to-reveal": true,
+        "transition-left-to-right": false
+    },
+    "modules": ["cpu", "temperature#cpu", "custom/gpu", "memory", "network"]
+    },
+
+    "temperature#cpu": {
+        "hwmon-path-abs": "/sys/devices/platform/coretemp.0/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 90,
+        "interval": 3,
+        "format": "\uf2c9  {temperatureC}°C"
+    },
+
+    "custom/gpu": {
+        "exec": "nvidia-smi --query-gpu=utilization.gpu,temperature.gpu --format=csv,noheader,nounits | awk -F', ' '{printf \"%d%%  %d°C\", $1, $2}'",
+        "interval": 3,
+        "format": "\uf108  {}",
+        "tooltip": false
+    },
+
     "memory": {
-    "interval": 5,
-    "format": "\udb80\udf5b  {used:0.1f}G",
-    "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+        "interval": 5,
+        "format": "\udb80\udf5b  {used:0.1f}G ({percentage}%)",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G"
+    },
+
+    "network": {
+        "interval": 2,
+        "format": "\uf019  {bandwidthDownBytes}   \uf093  {bandwidthUpBytes}",
+        "format-disconnected": "no network",
+        "tooltip-format": "{ifname}"
     }
 }
