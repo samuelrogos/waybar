@@ -1,0 +1,86 @@
+/* ~/.config/waybar/style.css  — Catppuccin Mocha, matches look.lua */
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Symbols Nerd Font", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* The bar itself is fully transparent; only the "islands" below have a background */
+window#waybar {
+    background: transparent;
+    color: #cdd6f4;
+}
+
+#workspaces,
+#clock,
+#pulseaudio,
+#custom-brightness,
+#cpu,
+#memory,
+#tray {
+    background: rgba(30, 30, 46, 0.65);
+    color: #cdd6f4;
+    padding: 0 14px;
+    margin: 2px 0;
+    border-radius: 12px;
+}
+
+/* Workspaces */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 2px;
+    color: #6c7086;
+    background: transparent;
+    border-radius: 9px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button:hover {
+    background: rgba(203, 166, 247, 0.18);
+    color: #cdd6f4;
+}
+
+#workspaces button.active {
+    background: rgba(203, 166, 247, 0.28);
+    color: #cba6f7;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+}
+
+/* Center clock */
+#clock {
+    font-weight: 600;
+    padding: 0 18px;
+}
+
+/* Right-side accents */
+#pulseaudio          { color: #cdd6f4; }
+#custom-brightness   { color: #cdd6f4; }
+#cpu                 { color: #cdd6f4; }
+#memory              { color: #cdd6f4; }
+
+#pulseaudio.muted    { color: #6c7086; }
+
+#tray > .passive         { -gtk-icon-effect: dim; }
+#tray > .needs-attention { -gtk-icon-effect: highlight; }
+
+/* Tooltips */
+tooltip {
+    background: rgba(30, 30, 46, 0.92);
+    border: 1px solid #cba6f7;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+}
