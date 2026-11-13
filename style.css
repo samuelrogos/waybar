@@ -32,13 +32,26 @@ window#waybar {
 #temperature,
 #custom-gpu,
 #memory,
-#network {
+#custom-network {
     background: transparent;
     padding: 0 8px;
     margin: 0;
 }
 
+/* glue the CPU temperature to the CPU usage */
+#cpu          { padding-right: 6px; }
+#temperature  { padding-left: 6px; }
+
 #temperature.critical { color: #f38ba8; }
+
+/* separators between sections */
+#custom-gpu,
+#memory,
+#custom-network {
+    border-left: 1px solid rgba(108, 112, 134, 0.7);
+    margin: 6px 0;
+    padding-left: 12px;
+}
 
 /* Workspaces */
 #workspaces {
