@@ -10,15 +10,11 @@
 
 /* The bar itself is fully transparent; only the "islands" below have a background */
 window#waybar {
-    background: transparent;
-    color: #cdd6f4;
+    background: rgba(30, 30, 46, 0.55);
 }
 
 #taskbar {
-    background: rgba(30, 30, 46, 0.65);
     padding: 0 3px;
-    border-radius: 12px;
-    border: 1px solid rgba(203, 166, 247, 0.25);
 }
 
 #taskbar button {
@@ -52,11 +48,9 @@ window#waybar {
 #custom-media,
 #stats,
 #tray {
-    background: rgba(30, 30, 46, 0.65);
     color: #cdd6f4;
     padding: 0 14px;
     margin: 2px 0;
-    border-radius: 12px;
 }
 
 /* modules inside the drawer: no own background */
