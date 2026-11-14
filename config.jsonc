@@ -120,6 +120,8 @@
         "format": "{}",
         "max-length": 70,
         "on-click": "~/.config/eww/scripts/toggle-player.sh",
+        "on-scroll-up": "~/.config/eww/scripts/app-volume.sh scroll up",
+        "on-scroll-down": "~/.config/eww/scripts/app-volume.sh scroll down",
         "tooltip": false
     }
 }
