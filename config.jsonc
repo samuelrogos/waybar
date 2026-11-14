@@ -13,7 +13,7 @@
     // "output": ["DP-1"],
 
     "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
-    "modules-center": ["clock", "custom/media"],
+    "modules-center": ["clock", "group/media"],
     "modules-right": ["pulseaudio", "custom/brightness", "group/stats", "tray"],
 
     "hyprland/workspaces": {
@@ -123,5 +123,17 @@
         "on-scroll-up": "~/.config/eww/scripts/app-volume.sh scroll up",
         "on-scroll-down": "~/.config/eww/scripts/app-volume.sh scroll down",
         "tooltip": false
+    },
+
+    "image#cover": {
+        "exec": "~/.config/waybar/scripts/cover.sh",
+        "size": 22,
+        "interval": 2,
+        "on-click": "~/.config/eww/scripts/toggle-player.sh"
+    },
+
+    "group/media": {
+        "orientation": "inherit",
+        "modules": ["image#cover", "custom/media"]
     }
 }
