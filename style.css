@@ -49,6 +49,7 @@ window#waybar {
 #clock,
 #pulseaudio,
 #custom-brightness,
+#custom-media,
 #stats,
 #tray {
     background: rgba(30, 30, 46, 0.65);
@@ -142,14 +143,19 @@ tooltip label {
     color: #cdd6f4;
 }
 
-#mpris.now {
-    background: rgba(30, 30, 46, 0.65);
-    color: #cdd6f4;
-    padding: 0 14px;
-    border-radius: 6px;
-    border: 1px solid rgba(203, 166, 247, 0.25);
+#custom-media {
+    margin-left: 6px;
+    transition: none;
 }
 
-#mpris.now.paused {
-    color: #6c7086;
+#custom-media.playing { color: #cdd6f4; }
+
+#custom-media.paused {
+    color: #cba6f7;
+}
+
+#custom-media.empty {
+    background: transparent;
+    padding: 0;
+    margin: 0;
 }
