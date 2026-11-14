@@ -37,6 +37,14 @@ window#waybar {
     background: rgba(203, 166, 247, 0.28);
 }
 
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+
 #workspaces,
 #clock,
 #pulseaudio,
