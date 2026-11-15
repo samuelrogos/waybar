@@ -135,5 +135,5 @@
     "group/media": {
         "orientation": "inherit",
         "modules": ["image#cover", "custom/media"]
-    }
+    },
 }

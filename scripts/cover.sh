@@ -8,7 +8,7 @@ IM=$(command -v magick || command -v convert) || exit 0
 SIZE=64      # rendered size in px; Waybar scales it down to the module's "size"
 RADIUS=14    # corner radius at that size (about 22%); raise for rounder, 32 gives a circle
 
-art=$(playerctl metadata mpris:artUrl 2>/dev/null | head -n1)
+art=$(playerctl --player=spotify,%any metadata mpris:artUrl 2>/dev/null | head -n1)
 case "$art" in
     file://*)
         src="${art#file://}"
