@@ -28,7 +28,7 @@
         "calendar": {
             "mode": "month",
             "format": {
-                "today": "<span color='#cba6f7'><b>{}</b></span>"
+                "today": "<span color='#ffffff'><b>{}</b></span>"
             }
         }
     },
