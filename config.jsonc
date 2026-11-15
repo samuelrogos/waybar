@@ -128,12 +128,12 @@
     "image#cover": {
         "exec": "~/.config/waybar/scripts/cover.sh",
         "size": 22,
-        "interval": 2,
+        "interval": 1,
         "on-click": "~/.config/eww/scripts/toggle-player.sh"
     },
 
     "group/media": {
         "orientation": "inherit",
         "modules": ["image#cover", "custom/media"]
-    },
+    }
 }

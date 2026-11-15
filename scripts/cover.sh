@@ -16,7 +16,11 @@ case "$art" in
         ;;
     http://*|https://*)
         src="$CACHE/src-$(printf '%s' "$art" | md5sum | cut -d' ' -f1)"
-        [ -s "$src" ] || curl -fsSL --max-time 5 "$art" -o "$src" 2>/dev/null
+        if [ ! -s "$src" ]; then
+            tmp="$src.tmp.$$"
+            curl -fsSL --max-time 5 "$art" -o "$tmp" 2>/dev/null && mv "$tmp" "$src"
+            rm -f "$tmp"
+        fi
         ;;
     *) exit 0 ;;
 esac
