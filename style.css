@@ -10,7 +10,7 @@
 
 /* The bar itself is fully transparent; only the "islands" below have a background */
 window#waybar {
-    background: rgba(30, 30, 46, 0.55);
+    background: rgba(30, 30, 46, 0);
 }
 
 #taskbar {
