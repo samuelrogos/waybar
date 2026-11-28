@@ -14,7 +14,7 @@
 
     "modules-left": ["hyprland/workspaces", "wlr/taskbar"],
     "modules-center": ["clock", "group/media"],
-    "modules-right": ["pulseaudio", "custom/brightness", "group/stats", "tray"],
+    "modules-right": ["pulseaudio", "custom/brightness", "group/stats", "tray", "custom/notifications"],
 
     "hyprland/workspaces": {
         "format": "{id}",
@@ -24,11 +24,14 @@
     "clock": {
         "interval": 30,
         "format": "{:%H:%M  \u00b7  %a %d %b}",
-        "tooltip-format": "<span size='x-large'><tt>{calendar}</tt></span>",
+        "tooltip-format": "<span size='large'><tt>{calendar}</tt></span>",
         "calendar": {
             "mode": "month",
             "format": {
-                "today": "<span color='#ffffff'><b>{}</b></span>"
+                "months":   "<span color='#ffffff'><b>{}</b></span>",
+                "days":     "<span color='#cdd6f4'>{}</span>",
+                "weekdays": "<span color='#89b4fa'><b>{}</b></span>",
+                "today":    "<span background='#ffffff' color='#1a1b26'><b> {} </b></span>"
             }
         }
     },
@@ -36,6 +39,16 @@
     "tray": {
         "icon-size": 16,
         "spacing": 10
+    },
+
+    "custom/notifications": {
+        "exec": "~/.config/waybar/scripts/notifications.sh",
+        "return-type": "json",
+        "interval": 2,
+        "signal": 9,
+        "on-click": "~/.config/eww/scripts/toggle-notifs.sh",
+        "on-click-middle": "~/.config/eww/scripts/notifs.sh dnd-toggle",
+        "on-click-right": "~/.config/eww/scripts/notifs.sh clear"
     },
 
     "pulseaudio": {
