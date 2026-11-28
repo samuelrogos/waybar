@@ -1,12 +1,13 @@
 // Icons are Nerd Font / Font Awesome glyphs written as \u escapes, so they survive copy-paste.
 {
     "layer": "top",
+    "margin-bottom": 0,
     "position": "top",
-    "height": 38,
-    "margin-top": 0,
-    "margin-left": 0,
-    "margin-right": 0,
-    "spacing": 6,
+    "height": 35,
+    "margin-top": 8,
+    "margin-left": 8,
+    "margin-right": 8,
+    "spacing": 8,
     "reload_style_on_change": true,
 
     // To show the bar only on your main monitor, uncomment and use your output name:
