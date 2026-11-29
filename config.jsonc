@@ -131,6 +131,7 @@
     "custom/media": {
         "exec": "~/.config/waybar/scripts/media.sh",
         "return-type": "json",
+        "escape": true,
         "format": "{}",
         "max-length": 70,
         "on-click": "~/.config/eww/scripts/toggle-player.sh",
